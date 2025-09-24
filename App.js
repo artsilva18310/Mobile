@@ -1,36 +1,78 @@
-import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import React from 'react';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import BotaoCriativo from './BotaoCriativo';
 
-export default function BotaoCriativo({ title, onPress }) {
+// Tela Inicial (index)
+function HomeScreen({ navigation }) {
   return (
-    <TouchableOpacity
-      style={styles.botao}
-      activeOpacity={0.7} // Efeito de transparência ao clicar
-      onPress={onPress}
-    >
-      <Text style={styles.texto}>{title}</Text>
-    </TouchableOpacity>
+    <View style={styles.container}>
+      <Text style={styles.titulo}>Tela Inicial</Text>
+      <BotaoCriativo title="Ir para Tela 1" onPress={() => navigation.navigate('Tela1')} />
+      <BotaoCriativo title="Ir para Tela 2" onPress={() => navigation.navigate('Tela2')} />
+    </View>
+  );
+}
+
+// Tela 1
+function Tela1({ navigation }) {
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.titulo}>Tela 1</Text>
+      <BotaoCriativo title="Voltar" onPress={() => navigation.goBack()} />
+      <Text style={styles.texto}>Observação: Bem-vindo à Tela 1</Text>
+      <Text style={styles.texto}>Observação 2: CS o Melhor jogo</Text>
+      <Text style={styles.texto}>Observação 3: Inter o Maior do Sul😎</Text>
+      
+
+    </ScrollView>
+  );
+}
+
+// Tela 2
+function Tela2({ navigation }) {
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.titulo}>Tela 2</Text>
+      <BotaoCriativo title="Voltar" onPress={() => navigation.goBack()} />
+      <Text style={styles.texto}>Observação 1: Bem-vindo à Tela 2</Text>
+      <Text style={styles.texto}>Observação 2: Fortinite o melhor </Text>
+      <Text style={styles.texto}>Observação 3: Gremio tem mundial</Text>
+      
+    </ScrollView>
+  );
+}
+
+const Stack = createNativeStackNavigator();
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="O começo de tudo" component={HomeScreen} />
+        <Stack.Screen name="Tela1" component={Tela1} />
+        <Stack.Screen name="Tela2" component={Tela2} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  botao: {
-    backgroundColor: '#4CAF50',
-    paddingVertical: 14,
-    paddingHorizontal: 28,
-    borderRadius: 30,
+  container: {
+    flexGrow: 1,
+    justifyContent: 'flex-start',
     alignItems: 'center',
-    marginVertical: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5, // sombra no Android
+    padding: 20,
+  },
+  titulo: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
   },
   texto: {
-    color: '#fff',
     fontSize: 16,
-    fontWeight: 'bold',
-    letterSpacing: 1,
+    marginVertical: 8,
+    textAlign: 'center',
   },
 });
-
